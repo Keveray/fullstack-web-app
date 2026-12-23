@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Список задач</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<h1>Список задач</h1>
+<form id="create"><label for="title">Новая задача</label><div class="controls"><input id="title" required placeholder="Что нужно сделать?"><button>Добавить</button></div></form>
+<form id="filters"><label for="q">Поиск и фильтрация</label><div class="controls"><input id="q" type="search" placeholder="Поиск по названию"><select id="status" aria-label="Статус"><option value="all">Все</option><option value="active">Активные</option><option value="completed">Выполненные</option></select><button>Применить</button></div></form>
+<p id="error" role="alert" hidden></p>
+<section class="stats" aria-label="Статистика выполнения" aria-live="polite">
+<div>Всего <strong id="statTotal">0</strong></div><div>Выполнено <strong id="statCompleted">0</strong></div><div>Осталось <strong id="statActive">0</strong></div><div>Выполнение <strong id="statPercent">0%</strong></div>
+<progress id="statProgress" max="100" value="0" aria-label="Процент выполнения"></progress>
+</section>
+<ul id="tasks"></ul><p id="empty" hidden>Задачи не найдены</p>
+<nav class="controls" aria-label="Постраничный вывод"><button id="prev" disabled>Назад</button><span id="pageInfo" aria-live="polite">Страница 1</span><button id="next" disabled>Вперёд</button><label for="limit">На странице</label><select id="limit"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">50</option></select></nav>
+</main></body></html>
